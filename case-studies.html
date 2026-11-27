@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Case Studies — Nikhil Akhiyaniya</title>
+  <meta name="description" content="Production engineering case studies in Laravel, Multi-Tenant SaaS, OpenAI automation, FinTech ledgers, and third-party API integrations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f2f5f8;
+      --surface: #ffffff;
+      --ink: #12233a;
+      --muted: #4b5e77;
+      --line: #d4dee8;
+      --accent: #0b6e66;
+      --accent-ink: #ffffff;
+      --warm: #b4561b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0e1a2b;
+        --surface: #15263d;
+        --ink: #e8eef6;
+        --muted: #9db0c7;
+        --line: #26405f;
+        --accent: #4fd1c0;
+        --accent-ink: #062925;
+        --warm: #f0a36b;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0e1a2b;
+      --surface: #15263d;
+      --ink: #e8eef6;
+      --muted: #9db0c7;
+      --line: #26405f;
+      --accent: #4fd1c0;
+      --accent-ink: #062925;
+      --warm: #f0a36b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 17px; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 40px); }
+
+    header.top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 0 18px;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 0.95rem; color: var(--muted); }
+    nav a { transition: color 0.2s; }
+    nav a:hover, nav a.active { color: var(--accent); font-weight: 500; }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+    .pill.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .hero { padding: clamp(40px, 6vw, 72px) 0 36px; }
+    .eyebrow {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--warm);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 4.8vw, 3.3rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      max-width: 22ch;
+    }
+    .hero p.lead {
+      margin: 0 0 28px;
+      max-width: 66ch;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .summary-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      padding: 20px 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      margin-bottom: 32px;
+    }
+    .summary-item dt {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .summary-item dd {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cases { display: flex; flex-direction: column; }
+    .case-card {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 16px 28px;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .case-card[hidden] { display: none; }
+    .case-num {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--warm);
+      letter-spacing: 0.06em;
+      padding-top: 4px;
+    }
+    .case-domain {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .case-card h2 {
+      margin: 0 0 12px;
+      font-size: 1.32rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .case-summary {
+      margin: 0 0 16px;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tag {
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .read-btn {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .read-btn:hover { text-decoration: underline; }
+
+    /* Modal */
+    dialog.case-modal {
+      max-width: 720px;
+      width: calc(100% - 32px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    dialog.case-modal::backdrop {
+      background: rgba(6, 12, 22, 0.7);
+      backdrop-filter: blur(4px);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 24px 28px 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .modal-head h3 { margin: 4px 0 0; font-size: 1.3rem; line-height: 1.3; }
+    .modal-body { padding: 22px 28px 28px; }
+    .modal-section { margin-bottom: 18px; }
+    .modal-section:last-child { margin-bottom: 0; }
+    .modal-section h4 {
+      margin: 0 0 6px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--warm);
+    }
+    .modal-section p, .modal-section ul {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    .modal-section ul { padding-left: 18px; }
+    .modal-section li { margin-bottom: 6px; }
+
+    @media (max-width: 700px) {
+      .case-card { grid-template-columns: 1fr; gap: 6px; }
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="case-studies.html" class="active">Case Studies</a>
+        <a href="index.html#stack">Skills</a>
+        <a href="index.html#exp">Experience</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <button id="theme-toggle" class="pill" type="button" aria-label="Toggle color theme">Theme</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">Production Architecture · Anonymised Case Studies</div>
+        <h1>Engineering Case Studies</h1>
+        <p class="lead">
+          Deep dives into production systems built across 6+ years of Laravel, multi-tenant SaaS, AI automation,
+          and third-party API integrations. Client and internal product names are anonymised by agreement; every architecture
+          decision and failure mode reflects real production engineering.
+        </p>
+
+        <dl class="summary-bar">
+          <div class="summary-item">
+            <dt>Primary Stack</dt>
+            <dd>Laravel 10–13 · PHP 8.3+ · Livewire</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Specialties</dt>
+            <dd>Multi-Tenant SaaS · AI Pipelines</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Integrations</dt>
+            <dd>OpenAI · HubSpot · Google · Meta · AWS</dd>
+          </div>
+          <div class="summary-item">
+            <dt>Names</dt>
+            <dd>Anonymised by agreement</dd>
+          </div>
+        </dl>
+
+        <div class="filters" role="group" aria-label="Filter case studies">
+          <button class="pill active" data-filter="all" type="button">All (6)</button>
+          <button class="pill" data-filter="saas" type="button">Laravel &amp; SaaS</button>
+          <button class="pill" data-filter="ai" type="button">AI &amp; Automation</button>
+          <button class="pill" data-filter="integrations" type="button">APIs &amp; Integrations</button>
+          <button class="pill" data-filter="fintech" type="button">FinTech &amp; Security</button>
+        </div>
+      </section>
+
+      <section class="cases">
+        <article class="case-card" data-category="ai integrations saas">
+          <div class="case-num">01</div>
+          <div>
+            <div class="case-domain">AI Marketing Automation · Multi-Channel Publishing</div>
+            <h2>An AI-Powered Caption &amp; Poster Generation Pipeline with Multi-Platform Scheduling</h2>
+            <p class="case-summary">
+              Small businesses needed platform-ready social media content without hiring designers or copywriters.
+              Built an end-to-end Laravel + OpenAI pipeline generating tone-matched captions (GPT-4o) and brand-aware
+              visuals (gpt-image-1), persisted to AWS S3 and scheduled across Meta Graph and Google Business Profile APIs.
+            </p>
+            <div class="tags">
+              <span class="tag">Laravel 13</span>
+              <span class="tag">OpenAI GPT-4o</span>
+              <span class="tag">gpt-image-1</span>
+              <span class="tag">Meta Graph API</span>
+              <span class="tag">Google Business Profile</span>
+              <span class="tag">AWS S3</span>
+            </div>
+            <button class="read-btn" type="button" data-case="0">Read the case study →</button>
+          </div>
+        </article>
+
+        <article class="case-card" data-category="saas">
+          <div class="case-num">02</div>
+          <div>
+            <div class="case-domain">Multi-Tenant SaaS · Service Chain Operations</div>
+            <h2>A Multi-Tenant Appointment, Staff Scheduling &amp; POS Platform with Strict Branch Isolation</h2>
+            <p class="case-summary">
+              Multi-location service businesses needed isolated tenant workspaces, dynamic slot availability calculation,
+              subscription plan enforcement, and accurate payment/refund accounting without cross-tenant data leaks.
+            </p>
+            <div class="tags">
+              <span class="tag">Laravel 13</span>
+              <span class="tag">Livewire 4</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Redis</span>
+              <span class="tag">Multi-Tenancy</span>
+              <span class="tag">PHPUnit (42 tests)</span>
+            </div>
+            <button class="read-btn" type="button" data-case="1">Read the case study →</button>
+          </div>
+        </article>
+
+        <article class="case-card" data-category="fintech saas">
+          <div class="case-num">03</div>
+          <div>
+            <div class="case-domain">FinTech &amp; Billing · Concurrency &amp; Ledger Integrity</div>
+            <h2>Eliminating Duplicate Charges &amp; Floating-Point Drift in Production Payment APIs</h2>
+            <p class="case-summary">
+              Double-taps and network retries caused duplicate payment gateway calls, while float arithmetic introduced
+              cent-level rounding errors in balance settlements. Solved with Redis-backed idempotency keys and minor-unit
+              double-entry ledger accounting.
+            </p>
+            <div class="tags">
+              <span class="tag">PHP 8.2+</span>
+              <span class="tag">Laravel</span>
+              <span class="tag">Redis Atomic Locks</span>
+              <span class="tag">SHA-256 Fingerprinting</span>
+              <span class="tag">Double-Entry Ledger</span>
+            </div>
+            <button class="read-btn" type="button" data-case="2">Read the case study →</button>
+          </div>
+        </article>
+
+        <article class="case-card" data-category="integrations fintech">
+          <div class="case-num">04</div>
+          <div>
+            <div class="case-domain">CRM &amp; Webhook Infrastructure · Reliable Event Sync</div>
+            <h2>Bi-Directional HubSpot CRM Sync &amp; Replay-Safe Multi-Provider Webhook Ingestion</h2>
+            <p class="case-summary">
+              Synchronizing leads, deals, and subscription events across HubSpot, Stripe, Slack, and Meta required strict
+              signature verification, timestamp tolerance windows, and idempotent event deduplication to survive retries.
+            </p>
+            <div class="tags">
+              <span class="tag">HubSpot API</span>
+              <span class="tag">Laravel Queues</span>
+              <span class="tag">HMAC-SHA256</span>
+              <span class="tag">Slack Webhooks</span>
+              <span class="tag">Deduplication</span>
+            </div>
+            <button class="read-btn" type="button" data-case="3">Read the case study →</button>
+          </div>
+        </article>
+
+        <article class="case-card" data-category="fintech saas">
+          <div class="case-num">05</div>
+          <div>
+            <div class="case-domain">Compliance &amp; Data Engineering · Auditability &amp; Exports</div>
+            <h2>Tamper-Evident Audit Logging &amp; Constant-Memory 100k+ Row CSV Streaming</h2>
+            <p class="case-summary">
+              Enterprise SaaS tenants required verifiable change logs with automatic PII/secret redaction, alongside
+              large operational CSV exports that previously timed out or exhausted PHP memory limits.
+            </p>
+            <div class="tags">
+              <span class="tag">SHA-256 Checksums</span>
+              <span class="tag">PII Redaction</span>
+              <span class="tag">PHP Generators</span>
+              <span class="tag">O(1) Memory</span>
+              <span class="tag">Formula-Injection Guard</span>
+            </div>
+            <button class="read-btn" type="button" data-case="4">Read the case study →</button>
+          </div>
+        </article>
+
+        <article class="case-card" data-category="saas integrations">
+          <div class="case-num">06</div>
+          <div>
+            <div class="case-domain">Real-Time Marketplace · Auction &amp; Bidding Backend</div>
+            <h2>High-Concurrency Auction Lifecycle &amp; Automated Settlement Engine in Laravel</h2>
+            <p class="case-summary">
+              An online auction marketplace needed deterministic bid ordering, anti-sniping extension rules, state-machine
+              enforced lot transitions, and queued post-auction invoice and notification workflows.
+            </p>
+            <div class="tags">
+              <span class="tag">Laravel</span>
+              <span class="tag">MySQL Transactions</span>
+              <span class="tag">State Machine</span>
+              <span class="tag">Queued Jobs</span>
+              <span class="tag">REST APIs</span>
+            </div>
+            <button class="read-btn" type="button" data-case="5">Read the case study →</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Nikhil Akhiyaniya</span>
+      <span>Rajkot, Gujarat, India (Remote · Ahmedabad)</span>
+    </footer>
+  </div>
+
+  <dialog id="case-modal" class="case-modal" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <div>
+        <div id="modal-domain" class="case-domain"></div>
+        <h3 id="modal-title"></h3>
+      </div>
+      <button id="modal-close" class="pill" type="button" aria-label="Close">Close</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let theme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
+    const applyTheme = (t) => {
+      root.setAttribute('data-theme', t);
+      toggle.textContent = t === 'dark' ? 'Light' : 'Dark';
+    };
+    applyTheme(theme);
+    toggle.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', theme);
+      applyTheme(theme);
+    });
+
+    // Category filtering
+    const filterButtons = document.querySelectorAll('.filters .pill');
+    const cards = document.querySelectorAll('.case-card');
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.filter;
+        cards.forEach((card) => {
+          const cats = (card.dataset.category || '').split(' ');
+          card.hidden = target !== 'all' && !cats.includes(target);
+        });
+      });
+    });
+
+    // Modal case study details
+    const CASE_DETAILS = [
+      {
+        domain: '01 · AI Marketing Automation',
+        title: 'AI-Powered Caption & Poster Generation Pipeline',
+        challenge: 'Business owners spent hours writing social copy and designing posters for Google Business Profile, Instagram, and Facebook. Calling LLM and image APIs synchronously inside HTTP requests caused timeouts and unpredictable token bills.',
+        approach: [
+          'Built a two-stage asynchronous Laravel queue pipeline: GPT-4o generates 3 platform-tuned caption variants, then gpt-image-1 generates aspect-ratio-aware brand visuals.',
+          'Stored generated assets directly to AWS S3 with signed/CDN URLs instead of keeping base64 payloads in MySQL.',
+          'Added per-tenant prompt caching, raw API response logging for debugging, and scheduled publishing via Meta Graph & Google Business Profile APIs.'
+        ],
+        outcome: 'Users enter 3 business inputs and receive ready-to-schedule multi-platform posts with full retry resilience and controlled token spend.'
+      },
+      {
+        domain: '02 · Multi-Tenant SaaS',
+        title: 'Multi-Tenant Appointment, Staff Scheduling & POS Platform',
+        challenge: 'Supporting multi-branch service businesses on a shared database introduced risks of cache pollution, queue jobs losing tenant context, and race conditions bypassing subscription staff limits.',
+        approach: [
+          'Enforced strict tenant and branch scoping across Eloquent queries, Redis cache key prefixes, and serialized queue job payloads.',
+          'Built a continuous slot availability engine factoring in staff shifts, breaks, service durations, and existing bookings.',
+          'Backed core domain invariants (tenant isolation, slot math, refunds, plan limits) with a 42-test PHPUnit suite.'
+        ],
+        outcome: 'Clean single-database multi-tenancy with predictable query performance, zero cross-tenant leaks, and automated regression safety.'
+      },
+      {
+        domain: '03 · FinTech & Billing',
+        title: 'Idempotent Payment Guard & Double-Entry Integer Ledger',
+        challenge: 'Mobile network retries and double-taps triggered duplicate payment gateway charges, while PHP floating-point arithmetic caused subtle rounding mismatches across settlements.',
+        approach: [
+          'Designed an Idempotency-Key middleware using atomic Redis locks and SHA-256 request payload fingerprinting (returning 409 Conflict on key reuse with altered payloads).',
+          'Replaced all float calculations with integer minor-unit arithmetic (paise/cents) and balanced credit/debit double-entry ledger postings.',
+          'Open-sourced both patterns as Composer packages (laravel-idempotency-guard and laravel-money-ledger).'
+        ],
+        outcome: 'Eliminated duplicate payment executions under concurrent load and guaranteed exact cent-level ledger reconciliation.'
+      },
+      {
+        domain: '04 · CRM & Webhook Infrastructure',
+        title: 'Bi-Directional HubSpot CRM Sync & Replay-Safe Webhook Receiver',
+        challenge: 'Third-party platforms (Stripe, GitHub, Meta, HubSpot) retry webhooks on timeouts and send unauthenticated noise. Processing a webhook twice risked duplicating CRM contacts or subscription activations.',
+        approach: [
+          'Implemented multi-provider HMAC-SHA256 verification supporting both Stripe-style timestamped signatures (t=,v1=) and X-Hub-Signature-256 headers.',
+          'Enforced a configurable 300-second replay-attack tolerance window and constant-time hash_equals comparison.',
+          'Added cache-backed event ID deduplication and queued HubSpot/Slack downstream sync jobs.'
+        ],
+        outcome: 'Zero unverified webhook executions and guaranteed at-most-once business handler execution across retried deliveries.'
+      },
+      {
+        domain: '05 · Compliance & Data Engineering',
+        title: 'Tamper-Evident Audit Trail & Constant-Memory CSV Streaming',
+        challenge: 'SaaS compliance required knowing who changed sensitive records without storing plaintext secrets/passwords in audit logs, while 100k+ row exports crashed PHP workers due to memory exhaustion.',
+        approach: [
+          'Built a field-level diff calculator that skips no-op updates, automatically redacts password/token/api_key fields, and signs each audit row with a SHA-256 integrity checksum.',
+          'Replaced full-collection exports with PHP Generator-based streaming responses running in O(1) memory, complete with CSV formula-injection sanitization.'
+        ],
+        outcome: 'Tamper-detectable compliance history and fast, memory-safe exports even on constrained worker containers.'
+      },
+      {
+        domain: '06 · Real-Time Marketplace',
+        title: 'High-Concurrency Auction Lifecycle & Settlement Backend',
+        challenge: 'Concurrent last-second bids on popular lots caused race conditions on current highest-bid updates and inconsistent lot status transitions.',
+        approach: [
+          'Wrapped bid placement inside pessimistic DB row locks (lockForUpdate) to serialize competing bids per lot.',
+          'Enforced valid lot lifecycle transitions (draft -> live -> ended -> settled) using an explicit finite state machine with guard checks.',
+          'Offloaded winner notifications and invoice generation to Laravel queued jobs.'
+        ],
+        outcome: 'Consistent bid ordering under peak auction close traffic and clean separation between synchronous bidding and asynchronous settlement.'
+      }
+    ];
+
+    const modal = document.getElementById('case-modal');
+    const modalDomain = document.getElementById('modal-domain');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+
+    document.querySelectorAll('.read-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = CASE_DETAILS[Number(btn.dataset.case)];
+        if (!item) return;
+        modalDomain.textContent = item.domain;
+        modalTitle.textContent = item.title;
+        modalBody.innerHTML = `
+          <div class="modal-section">
+            <h4>The Bottleneck</h4>
+            <p>${item.challenge}</p>
+          </div>
+          <div class="modal-section">
+            <h4>Architecture &amp; Approach</h4>
+            <ul>${item.approach.map((step) => `<li>${step}</li>`).join('')}</ul>
+          </div>
+          <div class="modal-section">
+            <h4>Outcome</h4>
+            <p>${item.outcome}</p>
+          </div>
+        `;
+        modal.showModal();
+      });
+    });
+
+    document.getElementById('modal-close').addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+  </script>
+</body>
+</html>
