@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio — Nikhil Akhiyaniya</title>
+  <meta name="description" content="Shipped Laravel web apps, multi-tenant SaaS platforms, AI automation tools, e-commerce systems, and open-source Composer packages by Nikhil Akhiyaniya." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f2f5f8;
+      --surface: #ffffff;
+      --ink: #12233a;
+      --muted: #4b5e77;
+      --line: #d4dee8;
+      --accent: #0b6e66;
+      --accent-ink: #ffffff;
+      --warm: #b4561b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0e1a2b;
+        --surface: #15263d;
+        --ink: #e8eef6;
+        --muted: #9db0c7;
+        --line: #26405f;
+        --accent: #4fd1c0;
+        --accent-ink: #062925;
+        --warm: #f0a36b;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0e1a2b;
+      --surface: #15263d;
+      --ink: #e8eef6;
+      --muted: #9db0c7;
+      --line: #26405f;
+      --accent: #4fd1c0;
+      --accent-ink: #062925;
+      --warm: #f0a36b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 17px; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 40px); }
+
+    header.top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 0 18px;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 0.95rem; color: var(--muted); }
+    nav a { transition: color 0.2s; }
+    nav a:hover, nav a.active { color: var(--accent); font-weight: 500; }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+    .pill.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .hero { padding: clamp(40px, 6vw, 72px) 0 32px; }
+    .eyebrow {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--warm);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 4.8vw, 3.3rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      max-width: 22ch;
+    }
+    .hero p.lead {
+      margin: 0 0 28px;
+      max-width: 66ch;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 11px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.95rem;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 22px;
+      padding: 32px 0 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .card[hidden] { display: none; }
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.22rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+    .card p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .kv {
+      margin: 0 0 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+    }
+    .kv div { margin-bottom: 6px; }
+    .kv strong { color: var(--ink); font-weight: 600; }
+    .kv span { color: var(--muted); }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .btn-link {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .btn-link:hover { text-decoration: underline; }
+    .ext-link { color: var(--muted); font-weight: 500; }
+    .ext-link:hover { color: var(--accent); }
+
+    dialog.proj-modal {
+      max-width: 700px;
+      width: calc(100% - 32px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    dialog.proj-modal::backdrop {
+      background: rgba(6, 12, 22, 0.7);
+      backdrop-filter: blur(4px);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 22px 26px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .modal-head h3 { margin: 4px 0 0; font-size: 1.28rem; }
+    .modal-body { padding: 20px 26px 26px; }
+    .modal-section { margin-bottom: 16px; }
+    .modal-section h4 {
+      margin: 0 0 6px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--warm);
+    }
+    .modal-section p, .modal-section ul { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .modal-section ul { padding-left: 18px; }
+    .modal-section li { margin-bottom: 5px; }
+
+    footer {
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <nav aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="portfolio.html" class="active">Portfolio</a>
+        <a href="case-studies.html">Case Studies</a>
+        <a href="index.html#stack">Skills</a>
+        <a href="index.html#exp">Experience</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <button id="theme-toggle" class="pill" type="button" aria-label="Toggle color theme">Theme</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">Shipped Systems &amp; Open Source · Laravel &amp; AI</div>
+        <h1>Engineering Portfolio</h1>
+        <p class="lead">
+          Production web applications, multi-tenant SaaS platforms, AI-powered automation tools, and open-source Laravel
+          packages built across 6+ years of backend &amp; full-stack delivery.
+        </p>
+
+        <div class="controls">
+          <div class="search-row">
+            <input id="search-box" class="search-input" type="search" placeholder="Search projects by name, industry, or technology (e.g. Laravel, OpenAI, HubSpot, Stripe)..." />
+            <button id="clear-btn" class="pill" type="button">Clear</button>
+          </div>
+          <div class="filters" role="group" aria-label="Filter by category">
+            <button class="pill active" data-filter="all" type="button">All (8)</button>
+            <button class="pill" data-filter="saas" type="button">Web apps &amp; SaaS</button>
+            <button class="pill" data-filter="ai" type="button">AI &amp; Automation</button>
+            <button class="pill" data-filter="commerce" type="button">E-commerce &amp; Marketplaces</button>
+            <button class="pill" data-filter="oss" type="button">Open-Source Packages</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid" id="portfolio-grid">
+        <article class="card" data-category="saas" data-search="salon saas multi-tenant appointment pos livewire laravel phpunit">
+          <div>
+            <div class="card-meta">Web apps &amp; SaaS · Open Source</div>
+            <h2>Laravel Salon SaaS</h2>
+            <p>Multi-tenant appointment, staff scheduling, and POS operations platform with strict tenant/branch isolation, subscription limits, and refund accounting.</p>
+            <div class="kv">
+              <div><strong>Expertise:</strong> <span>Multi-tenant SaaS platform</span></div>
+              <div><strong>Vertical:</strong> <span>Beauty, wellness &amp; service chains</span></div>
+              <div><strong>Technologies:</strong> <span>Laravel 13 · Livewire 4 · MySQL · PHPUnit</span></div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-link" type="button" data-proj="0">See the project →</button>
+            <a class="ext-link" href="https://github.com/nikhilakhiyaniya/laravel-salon-saas" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="ai saas" data-search="ai social media marketing openai gpt-4o gpt-image-1 meta google business profile aws s3">
+          <div>
+            <div class="card-meta">AI &amp; Automation · SaaS</div>
+            <h2>AI Social &amp; Marketing Automation</h2>
+            <p>End-to-end marketing SaaS generating platform-tuned captions (GPT-4o) and brand posters (gpt-image-1), stored on AWS S3 and auto-scheduled to Meta &amp; Google.</p>
+            <div class="kv">
+              <div><strong>Expertise:</strong> <span>AI content &amp; publishing pipeline</span></div>
+              <div><strong>Vertical:</strong> <span>SMBs &amp; digital marketing agencies</span></div>
+              <div><strong>Technologies:</strong> <span>Laravel 13 · OpenAI · Meta Graph · Google API · S3</span></div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-link" type="button" data-proj="1">See the project →</button>
+            <a class="ext-link" href="case-studies.html">Case study ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="commerce saas" data-search="auction marketplace bidding laravel mysql rest api stripe">
+          <div>
+            <div class="card-meta">E-commerce &amp; Marketplaces · Web App</div>
+            <h2>Online Auction &amp; Bidding Platform</h2>
+            <p>Real-time auction marketplace with atomic bid validation, anti-sniping extension rules, lot lifecycle state management, and automated winner settlement.</p>
+            <div class="kv">
+              <div><strong>Expertise:</strong> <span>High-concurrency marketplace</span></div>
+              <div><strong>Vertical:</strong> <span>Online auctions &amp; asset liquidation</span></div>
+              <div><strong>Technologies:</strong> <span>Laravel · MySQL Locks · Queues · REST APIs</span></div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-link" type="button" data-proj="2">See the project →</button>
+            <a class="ext-link" href="case-studies.html">Case study ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="saas" data-search="hubspot crm sync slack webhook integration leads pipeline laravel">
+          <div>
+            <div class="card-meta">Web apps &amp; SaaS · Integrations</div>
+            <h2>CRM &amp; Lead Synchronization Portal</h2>
+            <p>Automated lead ingestion and bi-directional HubSpot CRM synchronization portal with Slack alerting, retryable queue workers, and webhook verification.</p>
+            <div class="kv">
+              <div><strong>Expertise:</strong> <span>CRM integration &amp; workflow engine</span></div>
+              <div><strong>Vertical:</strong> <span>B2B sales &amp; operations</span></div>
+              <div><strong>Technologies:</strong> <span>Laravel · HubSpot API · Slack · Redis Queues</span></div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-link" type="button" data-proj="3">See the project →</button>
+            <a class="ext-link" href="case-studies.html">Case study ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="commerce" data-search="ecommerce store stripe twilio woocommerce laravel payments">
+          <div>
+            <div class="card-meta">E-commerce &amp; Marketplaces · Storefront</div>
+            <h2>Multi-Vendor Storefront &amp; Booking Portal</h2>
+            <p>Custom e-commerce and service booking web platform featuring vendor dashboards, Stripe payment splits, Twilio SMS alerts, and automated invoicing.</p>
+            <div class="kv">
+              <div><strong>Expertise:</strong> <span>E-commerce &amp; vendor panels</span></div>
+              <div><strong>Vertical:</strong> <span>Retail &amp; local services</span></div>
+              <div><strong>Technologies:</strong> <span>Laravel · PHP · Stripe · Twilio · MySQL</span></div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-link" type="button" data-proj="4">See the project →</button>
+            <span class="ext-link">Client build</span>
+          </div>
+        </article>
+
+        <article class="card" data-category="oss" data-search="idempotency guard money ledger fintech redis sha256 composer package">
+          <div>
+            <div class="card-meta">Open-Source Packages · FinTech</div>
+            <h2>Idempotency Guard &amp; Money Ledger</h2>
+            <p>Two Composer packages eliminating double-charges with Redis atomic locks and preventing float rounding bugs via integer minor-unit double-entry ledgers.</p>
+            <div class="kv">
+              <div><strong>Expertise:</strong> <span>FinTech safety primitives</span></div>
+              <div><strong>Vertical:</strong> <span>Payments, billing &amp; wallets</span></div>
+              <div><strong>Technologies:</strong> <span>PHP 8.2+ · Laravel · Redis · PHPUnit</span></div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-link" type="button" data-proj="5">See the project →</button>
+            <a class="ext-link" href="https://github.com/nikhilakhiyaniya/laravel-idempotency-guard" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="oss" data-search="api response audit trail webhook receiver hmac sha256 composer package">
+          <div>
+            <div class="card-meta">Open-Source Packages · Security &amp; APIs</div>
+            <h2>API Response, Audit Trail &amp; Webhooks</h2>
+            <p>Standardized JSON API envelopes, tamper-evident field-level audit logs with PII redaction, and replay-safe HMAC webhook verification for Stripe/GitHub/Meta.</p>
+            <div class="kv">
+              <div><strong>Expertise:</strong> <span>API &amp; compliance infrastructure</span></div>
+              <div><strong>Vertical:</strong> <span>SaaS backends &amp; integrations</span></div>
+              <div><strong>Technologies:</strong> <span>PHP 8.2+ · Laravel · HMAC-SHA256 · PHPUnit</span></div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-link" type="button" data-proj="6">See the project →</button>
+            <a class="ext-link" href="https://github.com/nikhilakhiyaniya/laravel-webhook-receiver" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+
+        <article class="card" data-category="oss" data-search="state machine query filters csv streamer feature toggles composer package">
+          <div>
+            <div class="card-meta">Open-Source Packages · Data &amp; Workflows</div>
+            <h2>State Machine, Filters, CSV &amp; Toggles</h2>
+            <p>Four utility packages covering finite state machines, allowlist-secured API filtering, O(1) memory CSV streaming, and deterministic feature flag rollouts.</p>
+            <div class="kv">
+              <div><strong>Expertise:</strong> <span>Backend developer tooling</span></div>
+              <div><strong>Vertical:</strong> <span>Enterprise Laravel apps</span></div>
+              <div><strong>Technologies:</strong> <span>PHP 8.2+ · Generators · Eloquent · PHPUnit</span></div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="btn-link" type="button" data-proj="7">See the project →</button>
+            <a class="ext-link" href="https://github.com/nikhilakhiyaniya/laravel-state-machine" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Nikhil Akhiyaniya</span>
+      <span>Rajkot, Gujarat, India (Remote · Ahmedabad)</span>
+    </footer>
+  </div>
+
+  <dialog id="proj-modal" class="proj-modal" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <div>
+        <div id="modal-meta" class="card-meta"></div>
+        <h3 id="modal-title"></h3>
+      </div>
+      <button id="modal-close" class="pill" type="button" aria-label="Close">Close</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let theme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
+    const applyTheme = (t) => {
+      root.setAttribute('data-theme', t);
+      toggle.textContent = t === 'dark' ? 'Light' : 'Dark';
+    };
+    applyTheme(theme);
+    toggle.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', theme);
+      applyTheme(theme);
+    });
+
+    const filterBtns = document.querySelectorAll('.filters .pill');
+    const searchBox = document.getElementById('search-box');
+    const clearBtn = document.getElementById('clear-btn');
+    const cards = document.querySelectorAll('#portfolio-grid .card');
+    let activeFilter = 'all';
+
+    function applyFilters() {
+      const q = searchBox.value.trim().toLowerCase();
+      cards.forEach((card) => {
+        const cats = (card.dataset.category || '').split(' ');
+        const haystack = (card.dataset.search + ' ' + card.textContent).toLowerCase();
+        const catMatch = activeFilter === 'all' || cats.includes(activeFilter);
+        const textMatch = q === '' || haystack.includes(q);
+        card.hidden = !(catMatch && textMatch);
+      });
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+
+    searchBox.addEventListener('input', applyFilters);
+    clearBtn.addEventListener('click', () => {
+      searchBox.value = '';
+      activeFilter = 'all';
+      filterBtns.forEach((b) => b.classList.toggle('active', b.dataset.filter === 'all'));
+      applyFilters();
+    });
+
+    const PROJ_DETAILS = [
+      {
+        meta: 'Web apps & SaaS · Open Source',
+        title: 'Laravel Salon SaaS',
+        need: 'Multi-branch service chains needed one platform to manage bookings, staff rosters, POS billing, and subscription quotas without cross-tenant data leaks.',
+        built: [
+          'Tenant and branch-level isolation across models, caches, and background jobs.',
+          'Dynamic continuous slot availability calculation factoring staff breaks and service durations.',
+          '42 PHPUnit unit and feature tests verifying core invariants.'
+        ]
+      },
+      {
+        meta: 'AI & Automation · SaaS',
+        title: 'AI Social & Marketing Automation',
+        need: 'Local businesses wanted consistent social media posts and branded posters without hiring a copywriter or designer.',
+        built: [
+          'GPT-4o caption pipeline generating 3 platform-tuned variants with hashtag optimization.',
+          'gpt-image-1 poster generation saved directly to AWS S3.',
+          'Scheduled publishing to Meta Graph API and Google Business Profile via Laravel queues.'
+        ]
+      },
+      {
+        meta: 'E-commerce & Marketplaces · Web App',
+        title: 'Online Auction & Bidding Platform',
+        need: 'An auction marketplace needed fair, race-condition-free bidding at lot close and automated post-auction settlement.',
+        built: [
+          'Pessimistic DB row locks (lockForUpdate) around concurrent bid placement.',
+          'Automated lot lifecycle transitions and anti-sniping time extensions.',
+          'Queued winner notifications, invoice generation, and settlement workflows.'
+        ]
+      },
+      {
+        meta: 'Web apps & SaaS · Integrations',
+        title: 'CRM & Lead Synchronization Portal',
+        need: 'Sales teams were losing leads between web forms, HubSpot CRM, and internal Slack channels.',
+        built: [
+          'Bi-directional HubSpot CRM sync with exponential backoff retries.',
+          'Real-time Slack notifications for high-priority lead events.',
+          'Dead-letter queue monitoring and idempotent webhook processing.'
+        ]
+      },
+      {
+        meta: 'E-commerce & Marketplaces · Storefront',
+        title: 'Multi-Vendor Storefront & Booking Portal',
+        need: 'Retailers and service providers needed an integrated storefront with vendor payouts and SMS order updates.',
+        built: [
+          'Vendor admin panels for catalog, inventory, and order fulfillment.',
+          'Stripe checkout and Twilio SMS notifications.',
+          'Automated PDF invoice generation and order status tracking.'
+        ]
+      },
+      {
+        meta: 'Open-Source Packages · FinTech',
+        title: 'Idempotency Guard & Money Ledger',
+        need: 'Payment APIs needed protection against double-taps and floating-point arithmetic drift.',
+        built: [
+          'laravel-idempotency-guard: Atomic Redis lock + SHA-256 payload fingerprinting + response replay.',
+          'laravel-money-ledger: Integer minor-unit arithmetic and balanced double-entry postings.'
+        ]
+      },
+      {
+        meta: 'Open-Source Packages · Security & APIs',
+        title: 'API Response, Audit Trail & Webhook Receiver',
+        need: 'SaaS APIs needed uniform JSON responses, verifiable compliance logs, and secure incoming webhook handling.',
+        built: [
+          'laravel-api-response: Typed JSON envelopes, normalized pagination, debug-safe exception mapping.',
+          'laravel-audit-trail: Field diffs, automatic PII/secret redaction, SHA-256 integrity checksums.',
+          'laravel-webhook-receiver: Stripe/GitHub/Meta HMAC verification, 300s replay guard, deduplication.'
+        ]
+      },
+      {
+        meta: 'Open-Source Packages · Data & Workflows',
+        title: 'State Machine, Query Filters, CSV Streamer & Feature Toggles',
+        need: 'Repeatable backend building blocks for workflows, safe API querying, large exports, and gradual rollouts.',
+        built: [
+          'laravel-state-machine: Guarded transitions and lifecycle hooks.',
+          'laravel-query-filters: Schema-allowlisted URL filtering and sorting.',
+          'laravel-csv-streamer: O(1) memory streaming with formula-injection protection.',
+          'laravel-feature-toggles: Deterministic percentage and role-based rollouts.'
+        ]
+      }
+    ];
+
+    const modal = document.getElementById('proj-modal');
+    const modalMeta = document.getElementById('modal-meta');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+
+    document.querySelectorAll('.btn-link').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = PROJ_DETAILS[Number(btn.dataset.proj)];
+        if (!item) return;
+        modalMeta.textContent = item.meta;
+        modalTitle.textContent = item.title;
+        modalBody.innerHTML = `
+          <div class="modal-section">
+            <h4>What Was Needed</h4>
+            <p>${item.need}</p>
+          </div>
+          <div class="modal-section">
+            <h4>What Was Built</h4>
+            <ul>${item.built.map((b) => `<li>${b}</li>`).join('')}</ul>
+          </div>
+        `;
+        modal.showModal();
+      });
+    });
+
+    document.getElementById('modal-close').addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+  </script>
+</body>
+</html>
