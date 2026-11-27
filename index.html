@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nikhil Akhiyaniya — Senior Software Engineer</title>
+  <meta name="description" content="Senior Software Engineer building multi-tenant SaaS, resilient Laravel APIs, AI-powered workflows, and React/React Native applications." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f2f5f8;
+      --surface: #ffffff;
+      --ink: #12233a;
+      --muted: #4b5e77;
+      --line: #d4dee8;
+      --accent: #0b6e66;
+      --accent-ink: #ffffff;
+      --warm: #b4561b;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0e1a2b;
+        --surface: #15263d;
+        --ink: #e8eef6;
+        --muted: #9db0c7;
+        --line: #26405f;
+        --accent: #4fd1c0;
+        --accent-ink: #062925;
+        --warm: #f0a36b;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0e1a2b;
+      --surface: #15263d;
+      --ink: #e8eef6;
+      --muted: #9db0c7;
+      --line: #26405f;
+      --accent: #4fd1c0;
+      --accent-ink: #062925;
+      --warm: #f0a36b;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 17px; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 40px); }
+
+    header.top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 0 18px;
+      border-bottom: 1px solid var(--line);
+      gap: 16px;
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 0.95rem; color: var(--muted); }
+    nav a { transition: color 0.2s; }
+    nav a:hover { color: var(--accent); }
+
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero { position: relative; padding: clamp(48px, 8vw, 96px) 0 clamp(44px, 7vw, 76px); overflow: hidden; }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      pointer-events: none;
+      will-change: transform;
+    }
+    .orb-1 { width: 320px; height: 320px; right: -80px; top: -40px; opacity: 0.65; }
+    .orb-2 { width: 180px; height: 180px; right: 90px; top: 90px; border-color: var(--accent); opacity: 0.25; }
+    @media (max-width: 700px) { .orb { display: none; } }
+
+    .hero h1 {
+      position: relative;
+      margin: 0 0 22px;
+      font-size: clamp(2.1rem, 5.8vw, 4.1rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      max-width: 18ch;
+      animation: rise 0.65s ease both;
+    }
+    .hero p.lead {
+      position: relative;
+      margin: 0 0 30px;
+      max-width: 60ch;
+      color: var(--muted);
+      font-size: 1.08rem;
+      animation: rise 0.65s 0.14s ease both;
+    }
+    .ctas {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      animation: rise 0.65s 0.28s ease both;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    section { padding: clamp(36px, 6vw, 64px) 0; border-top: 1px solid var(--line); }
+    h2 {
+      margin: 0 0 28px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--warm);
+      font-weight: 600;
+    }
+
+    .work-item {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 20px 36px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .work-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .work-item h3 { margin: 0 0 6px; font-size: 1.2rem; font-weight: 600; }
+    .meta { font-size: 0.88rem; color: var(--muted); }
+    .work-desc { margin: 0 0 12px; color: var(--muted); }
+    .links { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.9rem; font-weight: 500; color: var(--accent); }
+    .links a:hover { text-decoration: underline; }
+
+    dl.skills {
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 24px 32px;
+    }
+    dl.skills dt { font-weight: 600; margin-bottom: 6px; }
+    dl.skills dd { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    ul.tl { list-style: none; margin: 0; padding: 0; }
+    ul.tl li {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 12px 28px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    ul.tl li:last-child { border-bottom: 0; }
+    .tl-date { color: var(--muted); font-size: 0.92rem; font-weight: 500; }
+    .tl-role { font-weight: 600; margin-bottom: 4px; }
+    .tl-desc { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+    @media (max-width: 700px) {
+      .work-item, ul.tl li { grid-template-columns: 1fr; gap: 8px; }
+    }
+
+    footer {
+      padding: 28px 0 44px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero h1, .hero p.lead, .ctas { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <nav aria-label="Primary">
+        <a href="#work">Work</a>
+        <a href="#stack">Skills</a>
+        <a href="#exp">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button id="theme-toggle" class="pill" type="button" aria-label="Toggle color theme">Theme</button>
+    </header>
+
+    <main>
+      <section class="hero" style="border-top:0;">
+        <div class="orb orb-1" data-p=".12"></div>
+        <div class="orb orb-2" data-p="-.07"></div>
+        <h1>Nikhil Akhiyaniya builds multi-tenant SaaS, resilient APIs, and AI-powered web apps.</h1>
+        <p class="lead">
+          Senior Software Engineer with 6+ years of experience shipping production PHP/Laravel backends,
+          React &amp; Livewire interfaces, React Native apps, and AI-assisted business workflows.
+        </p>
+        <div class="ctas">
+          <a class="btn primary" href="mailto:nikhilakhiyaniya@gmail.com">Get in touch</a>
+          <a class="btn" href="https://www.linkedin.com/in/nikhil-akhiyaniya-9386281a6/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/nikhilakhiyaniya" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </section>
+
+      <section id="work">
+        <h2>Selected Work</h2>
+
+        <article class="work-item">
+          <div>
+            <h3>Laravel Salon SaaS</h3>
+            <div class="meta">Laravel 13 · Livewire 4 · Multi-Tenant · 42 PHPUnit tests</div>
+          </div>
+          <div>
+            <p class="work-desc">
+              Multi-tenant SaaS appointment and salon operations platform with strict tenant/branch isolation,
+              subscription plan enforcement, continuous slot availability calculation, staff scheduling, and payment/refund accounting.
+            </p>
+            <div class="links">
+              <a href="https://github.com/nikhilakhiyaniya/laravel-salon-saas" target="_blank" rel="noopener">Code on GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-item">
+          <div>
+            <h3>FinTech &amp; Idempotent API Packages</h3>
+            <div class="meta">PHP 8.2+ · Laravel · Redis · Double-Entry Accounting</div>
+          </div>
+          <div>
+            <p class="work-desc">
+              Production-ready Composer packages for payment safety: <strong>laravel-idempotency-guard</strong> prevents
+              duplicate mutations with atomic locks and SHA-256 payload fingerprinting, while <strong>laravel-money-ledger</strong>
+              enforces integer minor-unit arithmetic and balanced double-entry postings.
+            </p>
+            <div class="links">
+              <a href="https://github.com/nikhilakhiyaniya/laravel-idempotency-guard" target="_blank" rel="noopener">idempotency-guard</a>
+              <a href="https://github.com/nikhilakhiyaniya/laravel-money-ledger" target="_blank" rel="noopener">money-ledger</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-item">
+          <div>
+            <h3>Domain Workflows &amp; Secure API Filtering</h3>
+            <div class="meta">PHP 8.2+ · Eloquent · FSM · Allowlist Security</div>
+          </div>
+          <div>
+            <p class="work-desc">
+              <strong>laravel-state-machine</strong> models order/booking lifecycles with transition guards, hooks, and audit history.
+              <strong>laravel-query-filters</strong> parses URL filter, sort, and pagination queries through strict schema allowlists.
+            </p>
+            <div class="links">
+              <a href="https://github.com/nikhilakhiyaniya/laravel-state-machine" target="_blank" rel="noopener">state-machine</a>
+              <a href="https://github.com/nikhilakhiyaniya/laravel-query-filters" target="_blank" rel="noopener">query-filters</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work-item">
+          <div>
+            <h3>High-Throughput Streaming &amp; Feature Rollouts</h3>
+            <div class="meta">PHP Generators · O(1) Memory · CRC32 Bucketing</div>
+          </div>
+          <div>
+            <p class="work-desc">
+              <strong>laravel-csv-streamer</strong> handles 100k+ row imports/exports in constant memory with formula-injection protection.
+              <strong>laravel-feature-toggles</strong> provides deterministic percentage rollouts and role/environment targeting.
+            </p>
+            <div class="links">
+              <a href="https://github.com/nikhilakhiyaniya/laravel-csv-streamer" target="_blank" rel="noopener">csv-streamer</a>
+              <a href="https://github.com/nikhilakhiyaniya/laravel-feature-toggles" target="_blank" rel="noopener">feature-toggles</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="stack">
+        <h2>Skills</h2>
+        <dl class="skills">
+          <div>
+            <dt>Back end &amp; APIs</dt>
+            <dd>PHP 8.3+, Laravel 10–13, Livewire 4, REST APIs, Multi-Tenant Architecture, Queues, PHPUnit</dd>
+          </div>
+          <div>
+            <dt>Front end &amp; Mobile</dt>
+            <dd>React 19, React Native, JavaScript (ES6+), Tailwind CSS, Blade, Vite</dd>
+          </div>
+          <div>
+            <dt>Databases &amp; Caching</dt>
+            <dd>MySQL, PostgreSQL, SQLite, Redis, Query Optimization</dd>
+          </div>
+          <div>
+            <dt>AI &amp; Delivery</dt>
+            <dd>AI Content &amp; Workflow Automation, Git, GitHub Actions, Linux, Composer Packages</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="exp">
+        <h2>Experience</h2>
+        <ul class="tl">
+          <li>
+            <div class="tl-date">Aug 2020 – now</div>
+            <div>
+              <div class="tl-role">Senior Software Engineer · Virtueinfo</div>
+              <p class="tl-desc">
+                Architecting multi-tenant SaaS platforms (salon booking, gym management, venue booking, AI marketing workspaces)
+                with Laravel, Livewire, React, and React Native mobile integrations.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div class="tl-date">Feb 2019 – Jul 2020</div>
+            <div>
+              <div class="tl-role">PHP / Laravel Developer · 4devnet.com</div>
+              <p class="tl-desc">
+                Built custom Laravel web applications, RESTful APIs, and relational MySQL schemas for client platforms.
+              </p>
+            </div>
+          </li>
+          <li>
+            <div class="tl-date">Sep 2018 – Jan 2019</div>
+            <div>
+              <div class="tl-role">Senior Web Developer · planexweb</div>
+              <p class="tl-desc">
+                Delivered e-commerce and web solutions across Laravel, Symfony, WooCommerce, and OpenCart.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p class="work-desc" style="margin-bottom:20px;">
+          Open to Senior Software Engineer, Laravel, and Full-Stack roles. Based in Ahmedabad, India.
+        </p>
+        <div class="ctas">
+          <a class="btn primary" href="mailto:nikhilakhiyaniya@gmail.com">nikhilakhiyaniya@gmail.com</a>
+          <a class="btn" href="https://www.linkedin.com/in/nikhil-akhiyaniya-9386281a6/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/nikhilakhiyaniya" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Nikhil Akhiyaniya</span>
+      <span>Ahmedabad, Gujarat, India</span>
+    </footer>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let theme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
+    const applyTheme = (t) => {
+      root.setAttribute('data-theme', t);
+      toggle.textContent = t === 'dark' ? 'Light' : 'Dark';
+    };
+    applyTheme(theme);
+    toggle.addEventListener('click', () => {
+      theme = theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('theme', theme);
+      applyTheme(theme);
+    });
+
+    const orbs = document.querySelectorAll('.orb');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      orbs.forEach((orb) => {
+        const p = parseFloat(orb.dataset.p || '0');
+        orb.style.transform = `translate3d(0, ${y * p}px, 0)`;
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
